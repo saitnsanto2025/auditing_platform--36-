@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap');
+
+/* ── NexusAutomation Brand Colors ───────────────────────────────────────────
+   Navy Blue:   #0a1628 (darkest), #1a2f5e (mid), #1e3a8a (accent blue)
+   Bronze/Gold: #b8860b (dark gold), #c9a84c (mid gold), #d4a843 (primary gold)
+   ──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces — light theme */
+  --color-light: #f0f2f8;
+  --color-dark: #0a1628;
+  --surface: #f0f4f9;
+  --surface-container: #ffffff;
+  --surface-container-low: #f8fafc;
+  --surface-container-high: #e8edf5;
+  --surface-container-highest: #dde3ee;
+  --surface-container-lowest: #ffffff;
+
+  /* Text */
+ --on-surface: #0f1829;
+  --on-surface-variant: #5a6a85;
+
+  /* Brand */
+  --primary: #000000;
+  --primary-dark: #b8860b;
+  --primary-light: #e8c96d;
+  --primary-container: #fdf6e3;
+  --on-primary: #ffffff;
+  --navy: #1a2f5e;
+  --navy-light: #2a4278;
+
+  /* UI Chrome */
+ --outline-variant: rgba(201, 168, 76, 0.2);
+  --error-container: #fef2f2;
+  --on-error-container: #dc2626;
+  --tertiary-container: #f0fdf4;
+  --on-tertiary-container: #16a34a;
+}
+
+.accent-text {
+  color: var(--on-surface-variant);
+}
+
+body {
+ font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  color: var(--on-surface);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand-font, .font-display {
+  font-family: 'Syne', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Glass effect for floating elements */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Signature gradient — bronze/gold */
+.primary-gradient {
+  background: linear-gradient(135deg, #b8860b 0%, #c9a84c 50%, #d4a843 100%);
+}
+
+/* Light gradient variant */
+.navy-gradient {
+  background: linear-gradient(135deg, #0a1628 0%, #162035 100%);
+}
+
+/* Ambient shadow for modals/floats */
+.ambient-shadow {
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(201, 168, 76, 0.08);
+}
+
+/* Gold glow for active/focus states */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201, 168, 76, 0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 76, 0.5); }
+
+/* Auth input fields */
+.auth-input-field {
+   @apply w-full px-4 py-3 rounded-lg outline-none transition-all text-sm font-medium;
+  background: #ffffff;
+  color: var(--on-surface);
+  border: 1px solid #e2e8f0;
+}
+.auth-input-field::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+.auth-input-field:focus {
+  border-color: #c9a84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+}
+
+/* Auth buttons */
+.auth-button {
+  @apply w-full px-4 py-3 rounded-lg font-semibold transition-all text-sm;
+  background-color: #0a1628;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(10, 22, 40, 0.2);
+  letter-spacing: 0.03em;
+}
+.auth-button:hover:not(:disabled) {
+  background-color: #162035;
+  box-shadow: 0 4px 16px rgba(10, 22, 40, 0.3);
+  transform: translateY(-1px);
+}
+.auth-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
